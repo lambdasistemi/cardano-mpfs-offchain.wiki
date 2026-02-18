@@ -51,3 +51,16 @@ Issues: [#12][i12], [#13][i13]
 [20]: https://github.com/paolino/cardano-mpfs-offchain/pull/20
 [i12]: https://github.com/paolino/cardano-mpfs-offchain/issues/12
 [i13]: https://github.com/paolino/cardano-mpfs-offchain/issues/13
+
+## Wednesday 18th
+
+### N2C protocol (PV)
+
+- Merged [feat: N2C client, provider, submitter, balance, and E2E tests #21][21] — N2C LocalStateQuery and LocalTxSubmission clients, `mkNodeClientProvider` backed by LSQ, `mkN2CSubmitter`, `balanceTx` fixpoint fee estimation, E2E tests with cardano-node subprocess
+
+### Documentation (PV)
+
+- Merged [docs: update architecture docs to match current code #22][22] — corrected type signatures and function names, removed aspirational database.md, added testing.md for E2E setup, updated README for multi-package repo
+
+[21]: https://github.com/paolino/cardano-mpfs-offchain/pull/21
+[22]: https://github.com/paolino/cardano-mpfs-offchain/pull/22
