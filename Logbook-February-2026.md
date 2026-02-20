@@ -62,5 +62,37 @@ Issues: [#12][i12], [#13][i13]
 
 - Merged [docs: update architecture docs to match current code #22][22] — corrected type signatures and function names, removed aspirational database.md, added testing.md for E2E setup, updated README for multi-package repo
 
+### Transaction builders (PV)
+
+- Merged [feat: real transaction builders + blueprint integration #23][23] — on-chain blueprint integration, bootToken tests, real Cardano transaction builders synced with on-chain types
+
+## Thursday 19th
+
+### E2E and time params (PV)
+
+- Merged [feat: move time params from validator params to State datum #25][25] — aligned with on-chain contract refactor
+- Merged [feat: E2E cage flow test with real Plutus evaluation #26][26] — Aiken simulate for E2E script evaluation, fixed UTxO selection and ExUnits, systemStart alignment
+
+### Open work (PV)
+
+- Opened [#24][i24] — per-token completeness proof strategy
+
+## Friday 20th
+
+### Phase 4: Indexer and persistence (PV)
+
+- Merged [docs: update PLAN.md to reflect completed phases 0-3 #27][27]
+- Merged [feat: Phase 4 — indexer + persistence #28][28] — Lean 4 testable properties, design documentation for indexer and persistence layer
+- Merged [feat: Phase 4 — cage persistent state #29][29] — Columns, Codecs, Persistent modules with round-trip tests, Lean theorems for codec inverse properties, fixed inversesOf bug
+- Opened [feat: complete Phase 4 — indexer, block processor, persistent backends #30][30]
+
 [21]: https://github.com/paolino/cardano-mpfs-offchain/pull/21
 [22]: https://github.com/paolino/cardano-mpfs-offchain/pull/22
+[23]: https://github.com/paolino/cardano-mpfs-offchain/pull/23
+[25]: https://github.com/paolino/cardano-mpfs-offchain/pull/25
+[26]: https://github.com/paolino/cardano-mpfs-offchain/pull/26
+[27]: https://github.com/paolino/cardano-mpfs-offchain/pull/27
+[28]: https://github.com/paolino/cardano-mpfs-offchain/pull/28
+[29]: https://github.com/paolino/cardano-mpfs-offchain/pull/29
+[30]: https://github.com/paolino/cardano-mpfs-offchain/pull/30
+[i24]: https://github.com/paolino/cardano-mpfs-offchain/issues/24
