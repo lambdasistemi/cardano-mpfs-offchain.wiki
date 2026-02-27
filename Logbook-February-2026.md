@@ -84,7 +84,94 @@ Issues: [#12][i12], [#13][i13]
 - Merged [docs: update PLAN.md to reflect completed phases 0-3 #27][27]
 - Merged [feat: Phase 4 — indexer + persistence #28][28] — Lean 4 testable properties, design documentation for indexer and persistence layer
 - Merged [feat: Phase 4 — cage persistent state #29][29] — Columns, Codecs, Persistent modules with round-trip tests, Lean theorems for codec inverse properties, fixed inversesOf bug
-- Opened [feat: complete Phase 4 — indexer, block processor, persistent backends #30][30]
+- Opened [feat: complete Phase 4 — indexer, block processor, persistent backends #30][30] (Merged [Tue 24th][30])
+
+## Monday 23rd
+
+### Phase 4: Indexer pipeline (PV)
+
+Issues: [#36][i36], [#39][i39]
+
+- Merged [feat: E2E indexer tests for cage event detection #31][31]
+- Merged [Resolve Phase 4 open design questions #41][41]
+- Merged [fix: get insert proofs after applying operation #42][42]
+- Closed [#36][i36], [#39][i39]
+
+### Phase 4 planning (PV)
+
+- Opened [#32][i32] — implement CageFollower block processor
+- Opened [#33][i33] — implement persistent TrieManager backed by RocksDB
+- Opened [#34][i34] — implement rollback handling with inverse operations
+- Opened [#35][i35] — implement endToken (burn) tx builder
+- Opened [#37][i37] — update Application wiring for dual N2C connections
+- Opened [#38][i38] — E2E tests for full persistent indexing pipeline
+- Opened [#40][i40] — configure RocksDB prefix bloom filters for trie column families
+
+## Tuesday 24th
+
+### Phase 4: Persistent backends (PV)
+
+Issues: [#32][i32], [#33][i33]
+
+- Merged [feat: complete Phase 4 — indexer, block processor, persistent backends #30][30] — cage event detection, block processor, persistent backends
+- Merged [feat: Phase 4 completion — persistent backends, speculation, Lean proofs #48][48] — speculative trie for safe proof computation, adapted to rocksdb-kv-transactions snapshot API
+- Closed [#32][i32], [#33][i33]
+
+### Testing planning (PV)
+
+- Opened [#43][i43] — unit tests for detectCageEvents transaction scanner
+- Opened [#44][i44] — unit tests for processCageBlock and extractConwayTxs
+- Opened [#45][i45] — refactor: replace fragile drop 3 column family indexing
+- Opened [#46][i46] — ci: ensure MPFS_BLUEPRINT-gated tests run in CI
+- Opened [#47][i47] — property-based validity tests for TxBuilder.Real
+
+## Wednesday 25th
+
+### Rollback and transaction builders (PV)
+
+Issues: [#34][i34], [#35][i35]
+
+- Merged [feat: implement rollback handling with inverse operations #50][50]
+- Merged [fix: scale ExUnits for batch update redeemers #52][52]
+- Merged [feat: implement endToken (burn) tx builder #53][53]
+- Closed [#34][i34], [#35][i35]
+- Opened [#51][i51] — implement evaluateTx for precise ExUnits estimation
+
+## Thursday 26th
+
+### Bootstrap and module restructure (PV)
+
+- Merged [feat: bootstrap CBOR file for fresh DB seeding #54][54] — seed checkpoint from bootstrap file on fresh DB
+- Merged [refactor: restructure module hierarchy #56][56]
+- Merged [chore: remove debug logging from e2e tests #57][57]
+- Merged [Add just docs recipe #58][58]
+- Merged [docs: deepen haddock across all 45 library modules #60][60]
+- Merged [chore: align GHC warnings with cardano-utxo-csmt #61][61]
+
+### Open work (PV)
+
+- Opened [#55][i55] — persist token registry in RocksDB (replace IORef)
+- Opened [#59][i59] — haddock: hyperlink Cardano dependency types and index in Hoogle
+
+## Friday 27th
+
+### CageFollower and testing (PV)
+
+Issues: [#37][i37], [#38][i38], [#63][i63]
+
+- Merged [feat: dual N2C connections with CageFollower #62][62] — wire dual N2C connections with 10 column families, CageFollower coordinating UTxO index and cage state
+- Merged [test: add property-based tests across all spec modules #64][64]
+- Closed [#37][i37], [#38][i38], [#63][i63]
+
+### Open work (PV)
+
+- Opened [#65][i65] — implement UTxO resolver for spend-based event detection
+- Opened [#66][i66] — add HTTP API layer for external clients
+- Opened [#67][i67] — Mithril bootstrap for production deployment
+- Opened [#68][i68] — replace nullTracer with structured logging
+- Opened [#69][i69] — replace inline node client with cardano-node-clients
+- Opened [#70][i70] — wire evaluateTx from cardano-node-clients into Provider
+- Opened [#71][i71] — refactor: unify cage and UTxO transaction runners using mapColumns
 
 [21]: https://github.com/paolino/cardano-mpfs-offchain/pull/21
 [22]: https://github.com/paolino/cardano-mpfs-offchain/pull/22
@@ -95,4 +182,44 @@ Issues: [#12][i12], [#13][i13]
 [28]: https://github.com/paolino/cardano-mpfs-offchain/pull/28
 [29]: https://github.com/paolino/cardano-mpfs-offchain/pull/29
 [30]: https://github.com/paolino/cardano-mpfs-offchain/pull/30
+[31]: https://github.com/paolino/cardano-mpfs-offchain/pull/31
+[41]: https://github.com/paolino/cardano-mpfs-offchain/pull/41
+[42]: https://github.com/paolino/cardano-mpfs-offchain/pull/42
+[48]: https://github.com/paolino/cardano-mpfs-offchain/pull/48
+[50]: https://github.com/paolino/cardano-mpfs-offchain/pull/50
+[52]: https://github.com/paolino/cardano-mpfs-offchain/pull/52
+[53]: https://github.com/paolino/cardano-mpfs-offchain/pull/53
+[54]: https://github.com/paolino/cardano-mpfs-offchain/pull/54
+[56]: https://github.com/paolino/cardano-mpfs-offchain/pull/56
+[57]: https://github.com/paolino/cardano-mpfs-offchain/pull/57
+[58]: https://github.com/paolino/cardano-mpfs-offchain/pull/58
+[60]: https://github.com/paolino/cardano-mpfs-offchain/pull/60
+[61]: https://github.com/paolino/cardano-mpfs-offchain/pull/61
+[62]: https://github.com/paolino/cardano-mpfs-offchain/pull/62
+[64]: https://github.com/paolino/cardano-mpfs-offchain/pull/64
 [i24]: https://github.com/paolino/cardano-mpfs-offchain/issues/24
+[i32]: https://github.com/paolino/cardano-mpfs-offchain/issues/32
+[i33]: https://github.com/paolino/cardano-mpfs-offchain/issues/33
+[i34]: https://github.com/paolino/cardano-mpfs-offchain/issues/34
+[i35]: https://github.com/paolino/cardano-mpfs-offchain/issues/35
+[i36]: https://github.com/paolino/cardano-mpfs-offchain/issues/36
+[i37]: https://github.com/paolino/cardano-mpfs-offchain/issues/37
+[i38]: https://github.com/paolino/cardano-mpfs-offchain/issues/38
+[i39]: https://github.com/paolino/cardano-mpfs-offchain/issues/39
+[i40]: https://github.com/paolino/cardano-mpfs-offchain/issues/40
+[i43]: https://github.com/paolino/cardano-mpfs-offchain/issues/43
+[i44]: https://github.com/paolino/cardano-mpfs-offchain/issues/44
+[i45]: https://github.com/paolino/cardano-mpfs-offchain/issues/45
+[i46]: https://github.com/paolino/cardano-mpfs-offchain/issues/46
+[i47]: https://github.com/paolino/cardano-mpfs-offchain/issues/47
+[i51]: https://github.com/paolino/cardano-mpfs-offchain/issues/51
+[i55]: https://github.com/paolino/cardano-mpfs-offchain/issues/55
+[i59]: https://github.com/paolino/cardano-mpfs-offchain/issues/59
+[i63]: https://github.com/paolino/cardano-mpfs-offchain/issues/63
+[i65]: https://github.com/paolino/cardano-mpfs-offchain/issues/65
+[i66]: https://github.com/paolino/cardano-mpfs-offchain/issues/66
+[i67]: https://github.com/paolino/cardano-mpfs-offchain/issues/67
+[i68]: https://github.com/paolino/cardano-mpfs-offchain/issues/68
+[i69]: https://github.com/paolino/cardano-mpfs-offchain/issues/69
+[i70]: https://github.com/paolino/cardano-mpfs-offchain/issues/70
+[i71]: https://github.com/paolino/cardano-mpfs-offchain/issues/71
