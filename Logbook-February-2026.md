@@ -153,25 +153,27 @@ Issues: [#34][i34], [#35][i35]
 - Opened [#55][i55] — persist token registry in RocksDB (replace IORef)
 - Opened [#59][i59] — haddock: hyperlink Cardano dependency types and index in Hoogle
 
-## Friday 27th
+## Thursday 27th
 
 ### CageFollower and testing (PV)
 
 Issues: [#37][i37], [#38][i38], [#63][i63]
 
 - Merged [feat: dual N2C connections with CageFollower #62][62] — wire dual N2C connections with 10 column families, CageFollower coordinating UTxO index and cage state
-- Merged [test: add property-based tests across all spec modules #64][64]
+- Merged [test: add property-based tests across all spec modules #64][64] — 35 new properties, test count 77 to 257
 - Closed [#37][i37], [#38][i38], [#63][i63]
 
-### Open work (PV)
+## Friday 28th
 
-- Opened [#65][i65] — implement UTxO resolver for spend-based event detection
-- Opened [#66][i66] — add HTTP API layer for external clients
-- Opened [#67][i67] — Mithril bootstrap for production deployment
-- Opened [#68][i68] — replace nullTracer with structured logging
-- Opened [#69][i69] — replace inline node client with cardano-node-clients
-- Opened [#70][i70] — wire evaluateTx from cardano-node-clients into Provider
-- Opened [#71][i71] — refactor: unify cage and UTxO transaction runners using mapColumns
+### Library integrations (PV)
+
+- Merged [replace inline NodeClient with cardano-node-clients library #73][73] — deleted 6 modules (~780 lines)
+- Merged [CageFlowSpec E2E with follower #75][75]
+- Merged [replace local E2E harness with cardano-node-clients:devnet #76][76]
+- Merged [unify cage and UTxO transaction runners via mapColumns #77][77]
+- Merged [implement UTxO resolver for spend-based event detection #78][78]
+- Merged [wire evaluateTx and replace hardcoded ExUnits #79][79]
+- Closed [#70][i70], [#51][i51], [#74][i74], [#72][i72], [#71][i71], [#65][i65], [#45][i45]
 
 [21]: https://github.com/paolino/cardano-mpfs-offchain/pull/21
 [22]: https://github.com/paolino/cardano-mpfs-offchain/pull/22
@@ -223,3 +225,11 @@ Issues: [#37][i37], [#38][i38], [#63][i63]
 [i69]: https://github.com/paolino/cardano-mpfs-offchain/issues/69
 [i70]: https://github.com/paolino/cardano-mpfs-offchain/issues/70
 [i71]: https://github.com/paolino/cardano-mpfs-offchain/issues/71
+[73]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/73
+[75]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/75
+[76]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/76
+[77]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/77
+[78]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/78
+[79]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/79
+[i72]: https://github.com/lambdasistemi/cardano-mpfs-offchain/issues/72
+[i74]: https://github.com/lambdasistemi/cardano-mpfs-offchain/issues/74
