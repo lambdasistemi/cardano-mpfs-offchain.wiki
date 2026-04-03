@@ -74,6 +74,59 @@
 - Opened [#116][i116] — inline genesis UTxO bootstrap from genesis files
 - Opened [#112][i112], [#113][i113]
 
+## Sunday 16th
+
+### HTTP API and devnet server (PV)
+
+- Merged [add mpfs-devnet-server executable #123][123]
+- Merged [add mpfs-serve executable and Nix docker image #137][137]
+- Merged [use cardano-node-clients devnet-genesis flake input #134][134]
+- Merged [lock cardano-node via cardano-node-clients follows #135][135]
+- Merged [add cardano-mpfs-cage as flake input via onchain follows #130][130]
+
+## Monday 17th
+
+### CSMT HTTP endpoints (PV)
+
+- Merged [expose CSMT UTxO proofs and TxIn resolution in HTTP API #138][138]
+- Closed [#140][i140]
+
+## Tuesday 18th
+
+### MTS integration (PV)
+
+- Merged [use Ops GADT from MTS via mkCSMTKVOnlyOps #142][142]
+
+## Wednesday 19th
+
+### Metrics and observability (PV)
+
+- Merged [integrate CSMT metrics pipeline and /metrics endpoint #147][147]
+- Merged [add mpfs-tx-vectors CBOR test vector generator #149][149]
+- Merged [bump cardano-utxo-csmt and haskell-mts #146][146]
+- Merged [bump cardano-utxo-csmt for hashed address prefix #144][144]
+- Closed [#141][i141], [#150][i150], [#151][i151]
+
+## Thursday 27th
+
+### Runner migration and CI (PV)
+
+- Merged [migrate to chain-follower Backend/Runner API #154][154]
+- Merged [add mpfs-inspect-db executable #152][152]
+- Merged [bump cardano-utxo-csmt to latest main #161][161]
+- Merged [initialize Spec Kit with project constitution #159][159]
+- Merged [add build gate job #158][158]
+- Merged [add wget to Docker image for health checks #157][157]
+- Closed [#153][i153], [#156][i156], [#160][i160], [#67][i67]
+
+## Sunday 30th
+
+### Push-based await and Darwin CI (PV)
+
+- Merged [replace polling with push-based await in txAwaitHandler #164][164]
+- Merged [add Darwin release workflow for mpfs-serve #162][162]
+- Closed [#163][i163]
+
 [81]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/81
 [82]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/82
 [84]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/84
@@ -91,6 +144,25 @@
 [108]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/108
 [110]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/110
 [114]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/114
+[123]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/123
+[130]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/130
+[134]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/134
+[135]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/135
+[137]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/137
+[138]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/138
+[142]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/142
+[144]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/144
+[146]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/146
+[147]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/147
+[149]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/149
+[152]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/152
+[154]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/154
+[157]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/157
+[158]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/158
+[159]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/159
+[161]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/161
+[162]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/162
+[164]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/164
 [i43]: https://github.com/lambdasistemi/cardano-mpfs-offchain/issues/43
 [i44]: https://github.com/lambdasistemi/cardano-mpfs-offchain/issues/44
 [i46]: https://github.com/lambdasistemi/cardano-mpfs-offchain/issues/46
