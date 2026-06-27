@@ -1,5 +1,10 @@
 # Logbook — June 2026
 
+> **Week of Jun 1** — Read-side completeness: proof-bearing fact enumeration and
+> complete token list endpoints landed Monday–Tuesday, followed by verifyTokenState
+> and verifyTokenFacts verifiers by Thursday. A SPA redesign opened Sunday makes the
+> browser client a first-class consumer of the full read API.
+
 ## Monday 1st
 
 ### Proof-bearing read endpoints (PV)
@@ -29,6 +34,15 @@
 ### SPA redesign (PV)
 
 - Opened [SPA on wasm cage reactor: hardening + redesign + #62 cutover #309][309]
+
+> **Week of Jun 8** — The heaviest week of the project. Monday: SPA redesign merged,
+> request verifier landed and fixed for a regression, CLI release opened. Tuesday: nine
+> PRs covering atomicity, CLI release, proof-bearing read fixes, docs, retract error
+> handling, a Plutus completeness-step-order repin, owner queries, and a slot-offset
+> fix. Wednesday: error hardening, panics replaced with typed failures, release CI
+> fixed. Thursday: Plutus fork repinned, verified read projections removed from the
+> API, submit validation tightened, indexer chain-sync fixed. Friday: release token
+> moved to org GitHub App.
 
 ## Monday 8th
 
@@ -92,6 +106,11 @@
 
 - Opened [cardano-mpfs-verify: consume shared cardano-ledger-wasm kernel #360][360]
 
+> **Week of Jun 15** — The verifier switched to consuming the shared
+> cardano-ledger-wasm kernel, reducing duplication across the ecosystem. Darwin
+> release token work opened at the weekend, aligning the macOS release path with the
+> Linux App-token approach from last week.
+
 ## Saturday 20th
 
 ### Shared ledger-wasm kernel (PV)
@@ -103,6 +122,11 @@
 ### Darwin release token (PV)
 
 - Opened [chore(ci): mint homebrew-tap token from CI App in darwin-release #363][363]
+
+> **Week of Jun 22** — CI token plumbing completed: both the darwin-release and the
+> main release.yml now use the org CI App for the homebrew tap token. The neutral CSMT
+> verifier WASM landed Friday — browser consumers such as mpfs-browser can now verify
+> CSMT state independently without bundling the full MPFS server logic.
 
 ## Monday 22nd
 

@@ -1,5 +1,11 @@
 # Logbook — May 2026
 
+> **Week of Apr 27** — First pass at atomic boot handling: US1 (trust-minimised cage
+> state reads) landed Friday, a non-atomic boot handler attempt was abandoned the same
+> day, and by Sunday the correct approach was shipped — a single-transaction indexer
+> read that eliminates the torn-read window. Monday brings a much bigger architectural
+> decision.
+
 ## Friday 1st
 
 ### Trust-minimised cage state reads — US1 (PV)
@@ -33,6 +39,12 @@ Issue: [#252][i252]
 
 - Opened [#254][i254] — serve proof-bearing responses anchored to client-chosen rollback-stable points
 
+> **Week of May 4** — The biggest architectural pivot in the project: the server became
+> a pure fact-provider, clients build transactions locally. The non-atomic request
+> handler was abandoned, Principle IV of the constitution was amended to enshrine
+> client-side construction, and the new `/facts/` API was opened. This decision
+> reshapes every remaining endpoint.
+
 ## Monday 4th
 
 ### Architectural pivot to fact-provider (PV)
@@ -47,12 +59,21 @@ Issue: [#252][i252]
 
 - Opened [#258][i258] — Principle IX: stand up cardano-mpfs-client cross-target build infrastructure (WASM + JS)
 
+> **Week of May 11** — The fact-provider API landed after two weeks in review, and the
+> boot endpoint was immediately swapped to the new `/facts/boot` path — the first
+> concrete step in migrating the full surface to the new model.
+
 ## Sunday 17th
 
 ### Fact-provider pivot begins shipping (PV)
 
 - Merged [feat(api): pivot to fact-provider; client builds tx locally #260][260]
 - Opened [feat(boot): hard-swap POST /facts/boot for legacy boot tx #272][272]
+
+> **Week of May 18** — Rapid endpoint migration sprint: end, request-insert,
+> request-delete, and retract all migrated to the `/facts/` path, with a local-cluster
+> coverage matrix test harness added to prove each endpoint. The API is now
+> majority-migrated.
 
 ## Monday 18th
 
@@ -83,6 +104,12 @@ Issue: [#252][i252]
 
 - Merged [feat(retract): fact-provider pivot — POST /facts/retract + retractCageTx #281][281]
 - Opened [feat(request-update): fact-provider pivot — POST /facts/request/update + requestUpdateCageTx #282][282]
+
+> **Week of May 25** — The sprint to complete the migration: request-update, a trie
+> lookup bug fix, update, and reject all landed across Monday–Thursday. Friday was
+> massive: submit, the workflows package, the WASM + JS cross-target verifier (closing
+> Principle IX), and mpfs-cli all shipped. The weekend added the Cardano stack bump,
+> cage-tx carve, and the MPFS browser SPA. The full facts-only API surface is now live.
 
 ## Monday 25th
 
