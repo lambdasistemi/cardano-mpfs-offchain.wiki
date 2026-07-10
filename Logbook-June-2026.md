@@ -126,7 +126,9 @@
 > **Week of Jun 22** — CI token plumbing completed: both the darwin-release and the
 > main release.yml now use the org CI App for the homebrew tap token. The neutral CSMT
 > verifier WASM landed Friday — browser consumers such as mpfs-browser can now verify
-> CSMT state independently without bundling the full MPFS server logic.
+> CSMT state independently without bundling the full MPFS server logic. The week closed
+> on Saturday by retiring the legacy PureScript SPA and its Playwright e2e wiring,
+> clearing the path for the wasm cage-reactor browser client.
 
 ## Monday 22nd
 
@@ -140,6 +142,30 @@
 ### Neutral CSMT verifier WASM (PV)
 
 - Merged [feat(wasm): expose neutral csmt verifier wasm #374][374]
+
+## Saturday 27th
+
+### Retire legacy MPFS SPA (PV)
+
+- Merged [chore(spa): retire legacy mpfs spa #376][376]
+
+> **Week of Jun 29** — Browser-client enablement continued: the reactor gained
+> read-side verify ops and the HTTP API enabled CORS, so browsers can call it directly.
+> The cage-helper picked up a WASM cross-target, extending the reactor infrastructure
+> toward the browser. The larger thread was the onchain staking-script bump — wiring
+> cfgStakeScript and registering the cage staking credential — which needed several days
+> of e2e stabilisation around indexer and node-confirmation timing before it merged.
+
+## Tuesday 30th
+
+### Read-side reactor ops + CORS (PV)
+
+- Merged [Expose read-side verify ops in the reactor #381][381]
+- Merged [Enable CORS on the MPFS HTTP API #384][384]
+
+### Onchain staking-script bump (PV)
+
+- Opened [feat(#378): bump onchain to staking-script release, wire cfgStakeScript #382][382]
 
 [306]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/306
 [308]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/308
@@ -175,3 +201,7 @@
 [363]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/363
 [371]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/371
 [374]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/374
+[376]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/376
+[381]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/381
+[382]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/382
+[384]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/384

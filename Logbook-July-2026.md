@@ -1,0 +1,30 @@
+# Logbook — July 2026
+
+## Wednesday 1st
+
+### cage-helper WASM cross-target (PV)
+
+- Merged [feat(wasm): cage-helper wasm cross-target (#258) #385][385]
+
+## Thursday 2nd
+
+### Onchain staking-script bump (PV)
+
+- Merged [feat(#378): bump onchain to staking-script release, wire cfgStakeScript #382][382]
+
+> **Week of Jul 6** — Onchain integration deepened: the onchain pin was bumped again to
+> adopt the previousPolicies state parameter, threaded through state-script hashing and
+> the CLI and e2e boot configs. Alongside, a fix opened to keep the collateral input
+> disjoint from spent inputs so cage transactions stay wallet-signable.
+
+## Wednesday 8th
+
+### Onchain pin bump + previousPolicies (PV)
+
+- Merged [Bump onchain pin and apply previousPolicies state param #389][389]
+- Opened [fix(cage): collateral input must be disjoint from spent inputs (wallet-signable) #387][387]
+
+[382]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/382
+[385]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/385
+[387]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/387
+[389]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/389
