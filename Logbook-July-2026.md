@@ -15,7 +15,8 @@
 > **Week of Jul 6** — Onchain integration deepened: the onchain pin was bumped again to
 > adopt the previousPolicies state parameter, threaded through state-script hashing and
 > the CLI and e2e boot configs. Alongside, a fix opened to keep the collateral input
-> disjoint from spent inputs so cage transactions stay wallet-signable.
+> disjoint from spent inputs so cage transactions stay wallet-signable, and the
+> /facts/boot endpoint was extended to accept multiple wallet addresses.
 
 ## Wednesday 8th
 
@@ -24,7 +25,14 @@
 - Merged [Bump onchain pin and apply previousPolicies state param #389][389]
 - Opened [fix(cage): collateral input must be disjoint from spent inputs (wallet-signable) #387][387]
 
+## Friday 10th
+
+### Multi-address /facts/boot (PV)
+
+- Opened [feat(http): /facts/boot accepts multiple wallet addresses #390][390]
+
 [382]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/382
 [385]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/385
 [387]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/387
 [389]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/389
+[390]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/390
