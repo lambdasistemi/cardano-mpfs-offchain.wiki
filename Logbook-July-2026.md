@@ -31,10 +31,6 @@
 
 - Opened [feat(http): /facts/boot accepts multiple wallet addresses #390][390] — `POST /facts/boot` now takes a list of addresses and returns the merged `wallet_utxos`, each with an inclusion proof against a single snapshot root; back-compat single-address form kept. Unblocks the browser register path so a wallet with coins spread across addresses is seen in full.
 
-> **Week of Jul 13** — Quiet week in the offchain repo: no PRs opened or merged and no commits on `main`. The multi-address `/facts/boot` change (#390) from Jul 10 stayed open in review.
-
-> **Week of Jul 20** — The offchain repo remained quiet, with no PRs opened or merged and no merges landing on `main`. #390 was still open awaiting review at week's end.
-
 [382]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/382
 [385]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/385
 [387]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/387
