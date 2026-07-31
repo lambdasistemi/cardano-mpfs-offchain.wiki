@@ -31,8 +31,20 @@
 
 - Opened [feat(http): /facts/boot accepts multiple wallet addresses #390][390] — `POST /facts/boot` now takes a list of addresses and returns the merged `wallet_utxos`, each with an inclusion proof against a single snapshot root; back-compat single-address form kept. Unblocks the browser register path so a wallet with coins spread across addresses is seen in full.
 
+> **Week of Jul 20** — A quiet week on the codebase itself: the only recorded action is
+> closing out the proof-bearing-reads atomicity audit opened back in June, confirming the
+> remaining non-atomic handlers were already covered by the earlier atomic-reads fix and
+> no further code changes were required.
+
+## Friday 24th
+
+### Proof-bearing reads atomicity audit closed (PV)
+
+- Closed [#327][i327] — audit tracked four still-non-atomic proof-bearing read handlers; resolved by the atomic-reads fix already on `main` (#328), no remaining violations
+
 [382]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/382
 [385]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/385
 [387]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/387
 [389]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/389
 [390]: https://github.com/lambdasistemi/cardano-mpfs-offchain/pull/390
+[i327]: https://github.com/lambdasistemi/cardano-mpfs-offchain/issues/327
